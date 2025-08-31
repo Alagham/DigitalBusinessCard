@@ -1,0 +1,203 @@
+/* ------------------- GLOBAL ------------------- */
+body {
+  margin: 0;
+  font-family: "Arial", sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f4f4f4;
+  color: #222;
+  padding: 20px;
+  font-family: cursive;
+}
+
+.app.dark {
+  background: #121212;
+  color: #f4f4f4;
+}
+
+/* ------------------- TOGGLE BUTTON ------------------- */
+.toggle-btn {
+  margin-bottom: 20px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  background: #121212;
+  color: #fff;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.toggle-btn:hover {
+  transform: scale(1.05);
+  background:#fff;
+  color: black;
+}
+
+/* ------------------- CARD ------------------- */
+.card {
+  background: inherit;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 350px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  animation: fadeInUp 0.8s ease forwards;
+  opacity: 0;
+}
+
+/* Fade-in animation for card */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------- PROFILE IMAGE ------------------- */
+.profile-img {
+  width: 100%;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.profile-img:hover {
+  transform: scale(1.02);
+}
+
+/* ------------------- NAME & TITLE ------------------- */
+.name {
+  margin: 12px 0 4px;
+  font-size: 1.8rem;
+}
+
+.title {
+  margin: 0 0 15px;
+  font-size: 1rem;
+  color: #666;
+  transition: color 0.3s ease;
+}
+
+.app.dark .title {
+  color: #aaa;
+}
+
+/* Typing Effect */
+.typing {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 2px solid #0077b5; /* cursor */
+  width: 0; 
+  animation: typing 3s steps(20, end) forwards, blink 0.8s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 16ch; } /* "Frontend Developer" length */
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* ------------------- BUTTONS ------------------- */
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: transform 0.2s ease, opacity 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
+.email-btn {
+  background: #444;
+}
+
+.linkedin-btn {
+  background: #0077b5;
+}
+
+/* ------------------- SECTIONS ------------------- */
+.section {
+  text-align: left;
+  margin: 20px 0;
+  animation: fadeIn 1s ease forwards;
+  opacity: 0;
+}
+
+.section:nth-child(4) { animation-delay: 0.4s; }
+.section:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.section h2 {
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+}
+
+/* ------------------- SOCIAL ICONS ------------------- */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  font-size: 1.5rem;
+  margin-top: 15px;
+}
+
+/* Staggered animation for icons */
+.social-icons a {
+  color: inherit;
+  opacity: 0;
+  transform: scale(0.5);
+  animation: popIn 0.5s forwards;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.social-icons a:nth-child(1) { animation-delay: 0.2s; }
+.social-icons a:nth-child(2) { animation-delay: 0.4s; }
+.social-icons a:nth-child(3) { animation-delay: 0.6s; }
+.social-icons a:nth-child(4) { animation-delay: 0.8s; }
+.social-icons a:nth-child(5) { animation-delay: 1s; }
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.social-icons a:hover {
+  transform: scale(1.2);
+  color: #0077b5;
+}
